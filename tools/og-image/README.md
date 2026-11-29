@@ -3,7 +3,7 @@
 `public/og/{az,ru,en}.png` (1200×630) are the link-preview cards, one per language.
 `SeoHead.astro` uses `/og/<lang>.png` unless `PUBLIC_OG_IMAGE` is set.
 
-They are temporary, built from the site's own colours and the hero shelf until a real logo exists.
+They show the logo (`public/logo.svg`), the hero title and the hero shelf.
 To regenerate after changing the text or design:
 
 ```sh

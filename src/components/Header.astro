@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 <header class="site-header" data-menu>
-  <a href="#top" class="logo serif">{t('brand.name')}</a>
+  <a href="#top" class="logo"><img src="/logo.svg" alt={t('brand.name')} width="416" height="84" /></a>
 
   <!-- Mobile only, and only with JS (see .js class in BaseLayout). Without JS the menu is always shown. -->
   <button
@@ -72,12 +72,13 @@ const t = useTranslations(lang);
   }
   .logo {
     margin-right: auto;
-    font-size: calc(30px * var(--type-scale));
-    font-style: italic;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-    color: var(--paper);
+    display: inline-flex;
+    padding: 6px 0;
+  }
+  .logo img {
+    display: block;
+    height: 36px;
+    width: auto;
   }
   .menu {
     display: flex;
@@ -92,13 +93,13 @@ const t = useTranslations(lang);
     color: var(--text-on-dark-muted);
   }
   /* Reference keeps link colours fixed on hover (inline colour wins over a:hover). */
-  .logo:hover { color: var(--paper); }
   .nav-link:hover { color: var(--text-on-dark-muted); }
 
   .menu-toggle { display: none; }
 
   @media (max-width: 900px) { /* 3 nav links need ~740px in RU */
     .site-header { padding-top: 20px; padding-bottom: 20px; }
+    .logo img { height: 30px; }
     .menu-toggle { order: 3; }
     .menu { order: 4; }
     /* Without JS: links stacked under the logo, always visible. */

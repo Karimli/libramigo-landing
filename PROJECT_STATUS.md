@@ -1,6 +1,6 @@
 # Libramigo landing: aktual vəziyyət
 
-Son yenilənmə: 12 noyabr 2026.
+Son yenilənmə: 30 noyabr 2026.
 
 Bu sənəd saytın **indi necə olduğunu** təsvir edir. `LANDING_BRIEF.md` isə işə başlamazdan əvvəl
 yazılmış ilkin tapşırıqdır və yenilənmir. İkisi ziddiyyət təşkil edəndə bu sənəd əsasdır.
@@ -18,11 +18,26 @@ Saytda nəsə dəyişəndə bu faylı da yeniləyin.
 | Hosting | GitHub Pages, hər `main` push-unda GitHub Actions avtomatik deploy edir |
 | DNS | Cloudflare (pulsuz plan), bütün qeydlər "DNS only" |
 
+## Loqo
+
+Dizaynerin orijinal faylları `brand/` qovluğundadır: `logo.svg` (işarə + yazı, açıq rəng, tünd fon üçün)
+və `favicon.svg` (yalnız işarə, açıq rəng). Saytda istifadə olunanlar:
+
+| Fayl | Harada | Mənbə |
+|---|---|---|
+| `public/logo.svg` | Header (statik), OG şəkilləri | `brand/logo.svg`, dəyişdirilmədən |
+| `public/favicon.svg` | Brauzer tabı | `brand/favicon.svg` işarəsi tünd yaşıl (`#12403C`) yuvarlaq kvadratda, açıq tabda da görünsün deyə |
+| `public/apple-touch-icon.png` | iPhone ana ekranı (180×180, tünd yaşıl fon) | favicon işarəsi |
+| `public/logo.png` | JSON-LD `Organization.logo` (512×512, tünd yaşıl fon) | favicon işarəsi |
+| `public/og/*.png` | Paylaşım önizləməsi | `tools/og-image/` |
+
+Loqo dəyişəndə bu faylların hamısını yeniləyin.
+
 ## Səhifənin bölmələri (sıra ilə)
 
 | # | Bölmə | Fayl | Nə var |
 |---|---|---|---|
-| 0 | Header | `Header.astro` | Loqo, 3 keçid (Necə işləyir, Yol xəritəsi, İcma), dil keçidi. 900 px-dən aşağı mobil menyu. Brifdəki "Siyahıya yazıl" düyməsi header-də yoxdur. |
+| 0 | Header | `Header.astro` | Loqo (SVG), 3 keçid (Necə işləyir, Yol xəritəsi, İcma), dil keçidi. 900 px-dən aşağı mobil menyu. Brifdəki "Siyahıya yazıl" düyməsi header-də yoxdur. |
 | 1 | Hero | `Hero.astro` | Başlıq, alt mətn, düymə. Sağda kitab rəfi və sitat kartı. Oğlan rəfin önündə gəzib kitablara toxunur. |
 | 2 | Problem | `Problem.astro` | "Kiminlə danışırsan?" başlığı, sürüşən sitat lenti və onun kartlarının üstü ilə gəzən oxucu. |
 | 3 | Necə işləyir | `HowItWorks.astro` | Üç addım kartı, hər birində mini interfeys nümunəsi. |
@@ -121,7 +136,7 @@ Domen, DNS və deploy addımları: `DEPLOYMENT.md`.
 | İlk açılışda brauzerin dili | Həmişə AZ (bax: "Dillər"). |
 | Backend qurulmasın | Google Sheets + Apps Script quruldu. |
 | Hosting Azure-da | Hələlik GitHub Pages. |
-| Əlaqə e-poçtu, domen, OG şəkli açıq sual idi | Hamısı həll olunub. |
+| Əlaqə e-poçtu, domen, OG şəkli, loqo açıq sual idi | Hamısı həll olunub. |
 
 ## Hələ qüvvədə olan qaydalar
 
@@ -132,8 +147,6 @@ Domen, DNS və deploy addımları: `DEPLOYMENT.md`.
 
 ## Açıq işlər
 
-- **Loqo:** hazır olanda `public/favicon.svg`, `public/apple-touch-icon.png` və OG şəkilləri ondan yenilənməlidir.
-  İndikilər müvəqqətidir (kursiv "L" və saytın rəngləri).
 - **Sürət ölçüsü:** mobil Lighthouse sonuncu dəfə xətt-rəsm səhnələrindən **əvvəl** ölçülüb
   (Performance 87–89, Accessibility 100). Səhnələrdən sonra yenidən ölçülməyib.
 - **Analitika:** qoşulmayıb. `BaseLayout.astro`-da yeri saxlanılıb.
