@@ -59,4 +59,19 @@ const email = config.contactEmail;
     width: auto;
     border-radius: 6px;
   }
+
+  /* Phones: contact on the left, © on the right, the badge centred below a hairline rule. */
+  @media (max-width: 620px) {
+    .inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: 28px; padding-bottom: 28px; font-size: calc(15px * var(--type-scale)); }
+    .meta { flex-wrap: nowrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .meta > :first-child { order: 2; white-space: nowrap; }
+    .badge {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(244, 237, 225, 0.12);
+    }
+    .badge img { height: 46px; }
+  }
 </style>
