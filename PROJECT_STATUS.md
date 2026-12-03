@@ -33,6 +33,9 @@ və `favicon.svg` (yalnız işarə, açıq rəng). Saytda istifadə olunanlar:
 
 Loqo dəyişəndə bu faylların hamısını yeniləyin.
 
+Microsoft for Startups badge-i üçün qaydalar (Microsoft-un PR toolkit-i): şəkli dəyişdirməmək, "partnership"/"tərəfdaş" sözünü
+işlətməmək, birgə elan və ya investisiya təsiri yaratmamaq.
+
 ## Səhifənin bölmələri (sıra ilə)
 
 | # | Bölmə | Fayl | Nə var |
@@ -46,7 +49,7 @@ Loqo dəyişəndə bu faylların hamısını yeniləyin.
 | 6 | Yol xəritəsi | `Roadmap.astro` | Dörd mərhələli zaman xətti. Hazırkı mərhələnin kartında oturub kitab oxuyan oxucu. |
 | 7 | İcma | `Community.astro` | Dörd "bilet" kartı (klub, çağırış, görüşlər, müəlliflər), hamısı "Hazırlanır" statusunda. Söhbət edən iki oxucu. |
 | 8 | Gözləmə siyahısı | `Waitlist.astro` | E-poçt formu. Poçt qutusu səhnəsi. |
-| 9 | Footer | `Footer.astro` | © və `info@libramigo.az` keçidi. |
+| 9 | Footer | `Footer.astro` | © və `info@libramigo.az` keçidi. Sağda Microsoft for Startups badge-i (`public/badges/`), Microsoft-un verdiyi kimi, dəyişdirilmədən və keçidsiz. |
 
 "Rəfini qur" və "İcma" bölmələri ilkin brifdə yox idi, sonradan əlavə olunub.
 

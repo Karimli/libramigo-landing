@@ -222,7 +222,8 @@
   "footer": {
     "copyright": "© 2026 Libramigo",
     "contactLabel": "Contact:",
-    "contactPlaceholder": "[email address]"
+    "contactPlaceholder": "[email address]",
+    "badgeAlt": "Libramigo is part of Microsoft for Startups"
   },
   "meta": {
     "title": "Libramigo — A shared shelf for Azerbaijan’s readers",

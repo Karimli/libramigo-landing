@@ -222,7 +222,8 @@
   "footer": {
     "copyright": "© 2026 Libramigo",
     "contactLabel": "Контакты:",
-    "contactPlaceholder": "[адрес почты]"
+    "contactPlaceholder": "[адрес почты]",
+    "badgeAlt": "Libramigo — участник программы Microsoft for Startups"
   },
   "meta": {
     "title": "Libramigo — Общая полка читателей Азербайджана",

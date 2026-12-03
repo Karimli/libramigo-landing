@@ -222,7 +222,8 @@
   "footer": {
     "copyright": "© 2026 Libramigo",
     "contactLabel": "Əlaqə:",
-    "contactPlaceholder": "[e-poçt ünvanı]"
+    "contactPlaceholder": "[e-poçt ünvanı]",
+    "badgeAlt": "Libramigo Microsoft for Startups proqramının üzvüdür"
   },
   "meta": {
     "title": "Libramigo — Azərbaycan oxucularının ortaq rəfi",
