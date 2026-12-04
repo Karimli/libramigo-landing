@@ -49,7 +49,7 @@ işlətməmək, birgə elan və ya investisiya təsiri yaratmamaq.
 | 6 | Yol xəritəsi | `Roadmap.astro` | Dörd mərhələli zaman xətti. Hazırkı mərhələnin kartında oturub kitab oxuyan oxucu. |
 | 7 | İcma | `Community.astro` | Dörd "bilet" kartı (klub, çağırış, görüşlər, müəlliflər), hamısı "Hazırlanır" statusunda. Söhbət edən iki oxucu. |
 | 8 | Gözləmə siyahısı | `Waitlist.astro` | E-poçt formu. Poçt qutusu səhnəsi. |
-| 9 | Footer | `Footer.astro` | © və `info@libramigo.az` keçidi. Sağda Microsoft for Startups badge-i (`public/badges/`), Microsoft-un verdiyi kimi, dəyişdirilmədən və keçidsiz. |
+| 9 | Footer | `Footer.astro` | © və `info@libramigo.az` keçidi. Sağda Instagram, Facebook, LinkedIn ikonları (keçidlər `src/config.ts` → `social`, həm də JSON-LD `sameAs`) və Microsoft for Startups badge-i (`public/badges/`), Microsoft-un verdiyi kimi, dəyişdirilmədən və keçidsiz. |
 
 "Rəfini qur" və "İcma" bölmələri ilkin brifdə yox idi, sonradan əlavə olunub.
 

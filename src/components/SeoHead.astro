@@ -18,7 +18,7 @@ const description = t('meta.description');
 // Share image: per-language card from public/og/ (tools/og-image), unless PUBLIC_OG_IMAGE overrides it.
 const ogImage = config.ogImage || url(`/og/${lang}.png`);
 
-// Structured data for search engines. Only facts that exist today (no social profiles yet).
+// Structured data for search engines. Only facts that exist today.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -28,6 +28,7 @@ const jsonLd = {
       name: t('brand.name'),
       url: url('/'),
       logo: url('/logo.png'),
+      ...(config.social.length ? { sameAs: config.social.map((s) => s.url) } : {}),
       ...(config.contactEmail ? { email: config.contactEmail } : {}),
     },
     {

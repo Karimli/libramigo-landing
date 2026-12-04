@@ -5,31 +5,63 @@ import { config } from '../config';
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
 const email = config.contactEmail;
+const social = config.social;
 ---
 <footer class="site-footer">
   <div class="inner">
-    <div class="meta">
-      <span data-i18n="footer.copyright">{t('footer.copyright')}</span>
-      <span>
-        <span data-i18n="footer.contactLabel">{t('footer.contactLabel')}</span>{' '}
-        {email
-          ? <a href={`mailto:${email}`}>{email}</a>
-          : <span data-i18n="footer.contactPlaceholder">{t('footer.contactPlaceholder')}</span>}
-      </span>
+    <div class="top">
+      <div class="meta">
+        <span>
+          <span data-i18n="footer.contactLabel">{t('footer.contactLabel')}</span>{' '}
+          {email
+            ? <a href={`mailto:${email}`}>{email}</a>
+            : <span data-i18n="footer.contactPlaceholder">{t('footer.contactPlaceholder')}</span>}
+        </span>
+      </div>
+      {social.length > 0 && (
+        <ul class="social">
+          {social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="me noopener" aria-label={`Libramigo — ${s.label}`} title={s.label}>
+                {s.network === 'instagram' && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" />
+                  </svg>
+                )}
+                {s.network === 'facebook' && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21h3.1Z" />
+                  </svg>
+                )}
+                {s.network === 'linkedin' && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M4.6 9.4h3.1v10.1H4.6V9.4Zm1.6-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm3.5 5h3v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.6h-3.1v-5c0-1.2 0-2.7-1.6-2.7-1.7 0-1.9 1.3-1.9 2.6v5.1H9.7V9.4Z" />
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
-    <!-- Microsoft's own badge, used as supplied (no recolouring or cropping), per their startup PR toolkit. -->
-    <picture class="badge">
-      <source srcset="/badges/microsoft-for-startups.avif" type="image/avif" />
-      <img
-        src="/badges/microsoft-for-startups.png"
-        alt={t('footer.badgeAlt')}
-        data-i18n-attr="alt:footer.badgeAlt"
-        width="400"
-        height="171"
-        loading="lazy"
-        decoding="async"
-      />
-    </picture>
+    <div class="bottom">
+      <span data-i18n="footer.copyright">{t('footer.copyright')}</span>
+      <!-- Microsoft's own badge, used as supplied (no recolouring or cropping), per their startup PR toolkit. -->
+      <picture class="badge">
+        <source srcset="/badges/microsoft-for-startups.avif" type="image/avif" />
+        <img
+          src="/badges/microsoft-for-startups.png"
+          alt={t('footer.badgeAlt')}
+          data-i18n-attr="alt:footer.badgeAlt"
+          width="400"
+          height="171"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
   </div>
 </footer>
 
@@ -38,40 +70,60 @@ const email = config.contactEmail;
   .inner {
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: 32px var(--gutter);
+    padding: 28px var(--gutter) 32px;
+    font-size: calc(16px * var(--type-scale));
+  }
+  /* Two rows, each with something on both sides:
+     contact | social icons, then (below a hairline rule) © | Microsoft badge. */
+  .top, .bottom {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 20px 32px;
-    font-size: calc(16px * var(--type-scale));
+    gap: 16px 32px;
   }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 32px;
+  .bottom {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(244, 237, 225, 0.12);
   }
   a { color: var(--text-on-dark-muted); }
   a:hover { color: var(--amber); }
+
+  .social {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(244, 237, 225, 0.18);
+    border-radius: 50%;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .social a:hover { border-color: var(--amber); }
+  .social svg { width: 20px; height: 20px; display: block; }
+
   .badge img {
     display: block;
-    height: 52px;
+    height: 48px;
     width: auto;
     border-radius: 6px;
   }
 
-  /* Phones: contact on the left, © on the right, the badge centred below a hairline rule. */
+  /* Phones: icons and contact centred on top; © and the badge share the bottom row. */
   @media (max-width: 620px) {
-    .inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: 28px; padding-bottom: 28px; font-size: calc(15px * var(--type-scale)); }
-    .meta { flex-wrap: nowrap; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .meta > :first-child { order: 2; white-space: nowrap; }
-    .badge {
-      display: flex;
-      justify-content: center;
-      margin-top: 22px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(244, 237, 225, 0.12);
-    }
-    .badge img { height: 46px; }
+    .inner { font-size: calc(15px * var(--type-scale)); }
+    .top { flex-direction: column; gap: 16px; }
+    .social { gap: 12px; }
+    .social a { width: 44px; height: 44px; }
+    .bottom { flex-wrap: nowrap; gap: 12px; margin-top: 22px; padding-top: 22px; }
+    .bottom > span { white-space: nowrap; }
+    .badge img { height: 44px; }
   }
 </style>
